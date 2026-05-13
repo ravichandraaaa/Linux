@@ -1,0 +1,88 @@
+
+pwd - used to check present working directory.
+ls - used to list the files in present working directory.
+ls -l - used to list the files in working directory in lonf list format.
+ls -la - used to list the all files in linux including hidden files in long listed format.
+ls -of - used to list the all files in linux including hiddenfiles and with out including groups info and sorting.
+cd - cd used to change the directory.
+cd .. - used to move one level back in directory.
+cd ~ - used to move to home directory.
+cd / - used to moe to root directory.
+mkdir - used to create a directory.
+mkdir -p - used to create directory with parent directory.
+rmdir - used to remove the directory.
+rm -rf - used to remove the directory with all its content.
+mv - used to move the file from one location to another location.
+mv - used to rename the file.
+cp - used to coy the file from one loaction to another location.
+cp -r - used to copy the directory from one location to another location.
+cat - used to display the content of the file
+cat -n - used to display the conent of the file with line number.
+head - used to display the first 10 lines of the file.
+tail - used to display the last 10 lines of the file.
+tail -n 5 - used to display the last 5 lines of the file.
+echo - used to display the text on terminal.
+echo "Hello World" - used to display the text "Hello World" on terminal.
+echo $HOME - used to display the home directory path.
+echo $USER - used to display the current logged in user name.
+echo $PATH - used to display the system path variable.
+grep - used to search the pattern in the file.
+grep error /var/log/syslog - used to search the pattern "error" in the file /var/log/syslog.
+grep -i error /var/log/syslog - used to search the pattern "error" in the file /var/log/syslog in case insensitive way.
+grep -r error /var/log/ - used to search the pattern "error" in the directory /var/log/ recursively.
+find - used to search the file in the directory.
+find /home/user/ -name "*.txt" - used to search the all .txt files in the directory /home/user/.
+find /home/user/ -type f -size +1M - used to search the all files in the directory /home/user/ which are greater than 1MB in size.
+find /home/user/ -type f -mtime -7 - used to search the all files in the directory /home/user/ which are modified in last 7 days.
+find /home/user/ -type f -perm 644 - used to search the all files in the directory /home/user/ which have permission 644.
+find /home/user/ -type f -user root - used to search the all files in the directory /home/user/ which are owned by root user.
+useradd - used to create a new user.
+useradd -m - used to create a new user with home directory.
+useradd -s /bin/bash - used to create a new user with bash shell.
+useradd -G sudo - used to create a new user and add it to sudo group.
+passwd - used to set the password for the user.
+passwd username - used to set the password for the user "username".
+usermod - used to modify the user account.
+usermod -aG sudo username - used to add the user "username" to sudo group.
+usermod -L username - used to lock the user account "username".
+usermod -U username - used to unlock the user account "username".
+userdel - used to delete the user account.
+userdel -r username - used to delete the user account "username" along with home directory  
+whoami - used to display the current logged in user name.
+id - used to display the user id and group id of the current logged in user.
+id username - used to display the user id and group id of the user "username".
+groups - used to display the groups of the current logged in user.  
+groups username - used to display the groups of the user "username".
+chmod - used to change the permission of the file or directory.
+chmod 755 filename - used to set the permission of the file "filename" to 755.
+chmod -R 755 directoryname - used to set the permission of the directory "directoryname" and all its content to 755.
+chown - used to change the ownership of the file or directory.
+chown username filename - used to change the ownership of the file "filename" to the user "username".
+chown -R username:groupname directoryname - used to change the ownership of the directory "directoryname" and all its content to the user "username" and group "groupname".
+
+
+Interview Questions:
+1. what is the difference between absolute path and relative path?
+Absolute path is the complete path from the root directory to the file or directory, while relative path is the path from the current working directory to the file or directory.
+
+2.what is root user and normal user?
+Root user is the superuser in Linux who has all the privileges and can perform any action on the system, while normal user is a regular user who has limited privileges and can only perform certain actions based on the permissions granted to them.
+
+3.Explain chmod 755 filename.
+The command "chmod 755 filename" sets the permissions of the file "filename" to 755. This means that the owner of the file has read, write, and execute permissions (7), while the group and others have read and execute permissions (5). In numeric representation, 7 corresponds to read (4) + write (2) + execute (1) for the owner, and 5 corresponds to read (4) + execute (1) for the group and others.
+
+4.what is cp and mv command?
+The "cp" command is used to copy files or directories from one location to another, while the "mv" command is used to move files or directories from one location to another. The "mv" command can also be used to rename files or directories.
+
+5. what is tail -f command?
+The "tail -f" command is used to display the real-time content of a log file. It continuously monitors the file and displays new lines as they are added to the file. This is particularly useful for monitoring log files in real-time, such as system logs or application logs.
+
+6.what is soft link and hard link?
+A soft link, also known as a symbolic link, is a special type of file that points to another file or directory. It is like a shortcut and can point to files or directories on different file systems. A hard link, on the other hand, is a direct reference to the physical data on the disk. It creates another name for the same file and shares the same inode number. Hard links cannot be created for directories and cannot span across different file systems.
+
+7.what is zombie process?
+A zombie process is a process that has completed its execution but still has an entry in the process table. It occurs when a child process terminates, but the parent process has not yet read the exit status of the child process. The zombie process is essentially a "dead" process that is waiting for the parent process to acknowledge its termination. Zombie processes do not consume system resources, but they can accumulate if the parent process does not properly handle them, leading to a potential issue of too many zombie processes in the system.
+
+8.what is the difference between su and sudo command?
+The "su" command is used to switch to another user account, typically the root user, and it requires the password of the target user. The "sudo" command, on the other hand, allows a permitted user to execute a command as the superuser or another user, as specified in the sudoers file. It requires the password of the current user, not the target user. The "sudo" command is generally considered safer than "su" because it provides more granular control over which commands can be executed with elevated privileges and allows for better auditing of commands executed with sudo.
+
